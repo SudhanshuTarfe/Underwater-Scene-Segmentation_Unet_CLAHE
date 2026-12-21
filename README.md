@@ -1,12 +1,3 @@
----
-title: BenthicSight
-emoji: 🌊
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
----
-
 # BenthicSight
 
 Low-visibility underwater image enhancement (CLAHE) and semantic segmentation powered by FastAPI and `suim_resunet_v8.keras`.
