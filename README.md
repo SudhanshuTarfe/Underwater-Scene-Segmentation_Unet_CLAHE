@@ -21,10 +21,17 @@ Low-visibility underwater image enhancement (CLAHE) and semantic segmentation po
 2. Create and activate a virtual environment, then upgrade `pip`:
    ```powershell
    python -m pip install --upgrade pip
+   ```
 
 3. Install dependencies:
+   ```powershell
    pip install -r Web_Application/backend/requirements.txt
+   ```
 
 4. Start the API and web UI:
+   ```powershell
    cd Web_Application/backend
+   ```
+   ```powershell
    python -m uvicorn app:app --host 127.0.0.1 --port 8000
+   ```
