@@ -26,9 +26,14 @@ Low-visibility underwater image enhancement (CLAHE) and semantic segmentation po
      ```powershell
      Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1
      ```
+
 2. Create and activate a virtual environment, then upgrade `pip`:
    ```powershell
    python -m pip install --upgrade pip
-3. Start the API and web UI:
+
+3. Install dependencies:
+   pip install -r Web_Application/backend/requirements.txt
+
+4. Start the API and web UI:
    cd Web_Application/backend
    python -m uvicorn app:app --host 127.0.0.1 --port 8000
