@@ -217,7 +217,7 @@
                 <div class="relative rounded overflow-hidden bg-light-inverse-surface dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant aspect-video flex items-center justify-center">
                   <span id="seg-orig-empty" class="text-xs text-dark-on-surface-variant">Shown after running model</span>
                   <img id="seg-orig-base" src="" alt="Segmented original frame" class="hidden w-full h-full object-contain">
-                  <img id="mask-orig-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none" style="opacity: 1;">
+                  <img id="mask-orig-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none" style="opacity: 0.65;">
                 </div>
               </div>
 
@@ -229,7 +229,7 @@
                 <div class="relative rounded overflow-hidden bg-light-inverse-surface dark:bg-dark-surface-container-lowest border border-light-primary dark:border-dark-primary aspect-video flex items-center justify-center">
                   <span id="seg-enh-empty" class="text-xs text-dark-on-surface-variant">Shown after running model</span>
                   <img id="seg-enh-base" src="" alt="Segmented CLAHE-enhanced frame" class="hidden w-full h-full object-contain">
-                  <img id="mask-enh-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none" style="opacity: 1;">
+                  <img id="mask-enh-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none" style="opacity: 0.65;">
                 </div>
               </div>
             </div>
@@ -240,8 +240,8 @@
                 <span class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">SUIM Semantic Classes (click to toggle visibility)</span>
                 <div class="flex items-center gap-gutter-sm">
                   <label for="opacity-slider" class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">Mask opacity</label>
-                  <input id="opacity-slider" type="range" min="15" max="100" value="100" class="w-28 accent-light-primary dark:accent-dark-primary cursor-pointer">
-                  <span id="opacity-value" class="font-mono text-xs tabular-nums w-10 text-right">100%</span>
+                  <input id="opacity-slider" type="range" min="15" max="100" value="60" class="w-28 accent-light-primary dark:accent-dark-primary cursor-pointer">
+                  <span id="opacity-value" class="font-mono text-xs tabular-nums w-10 text-right">60%</span>
                 </div>
               </div>
 
