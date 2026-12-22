@@ -1,18 +1,21 @@
 import base64
+from contextlib import asynccontextmanager
 import io
+import os
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any, Dict
 
 import cv2
 import keras
 import numpy as np
-from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "models" / "suim_resunet_v8.keras"
+FRONTEND_DIR = Path(os.getenv("FRONTEND_DIR", BASE_DIR / "frontend"))
 
 # Matches your frontend's 8 SUIM classes (0..7)
 SUIM_CLASSES = [
@@ -26,7 +29,19 @@ SUIM_CLASSES = [
     {"id": 7, "code": "sr", "label": "7: SR (Sea-floor/rocks)", "rgb": (255, 255, 255)},
 ]
 
-app = FastAPI(title="BenthicSight Inference API", version="1.0.0")
+model = None
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    global model
+    if not MODEL_PATH.exists():
+        raise RuntimeError(f"Model file not found at {MODEL_PATH}")
+    model = keras.saving.load_model(MODEL_PATH, compile=False)
+    yield
+
+
+app = FastAPI(title="BenthicSight Inference API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -36,18 +51,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-model = None
 
-
-@app.on_event("startup")
-def load_model() -> None:
-    global model
-    if not MODEL_PATH.exists():
-        raise RuntimeError(f"Model file not found at {MODEL_PATH}")
-    model = keras.saving.load_model(MODEL_PATH, compile=False)
-
-
-def enhance_clahe_rgb(rgb: np.ndarray, clip_limit: float = 2.5, tile_grid: tuple[int, int] = (8, 8)) -> np.ndarray:
+def enhance_clahe_rgb(
+    rgb: np.ndarray,
+    clip_limit: float = 2.5,
+    tile_grid: tuple[int, int] = (8, 8),
+) -> np.ndarray:
     lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)
     l_channel, a_channel, b_channel = cv2.split(lab)
     clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=tile_grid)
@@ -165,4 +174,4 @@ async def segment_frame(file: UploadFile = File(...)) -> Dict[str, Any]:
 
 
 # Mount frontend AFTER all API routes so /health and /api/segment always match first
-app.mount("/", StaticFiles(directory=str(BASE_DIR / "frontend"), html=True), name="frontend")
+app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

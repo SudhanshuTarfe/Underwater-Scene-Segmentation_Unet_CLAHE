@@ -296,7 +296,7 @@
 
   <script>
     (function () {
-      const API_URL = 'http://127.0.0.1:8000/api/segment';
+      const API_URL = '/api/segment';
 
       const CLASS_RGB = {
         bw: [0, 0, 0],
@@ -645,7 +645,7 @@
           updateClassButtonsUI();
           pipelineStatusText.textContent = `Inference complete (${data.dimensions.width}×${data.dimensions.height}).`;
         } catch (err) {
-          pipelineStatusText.textContent = `Backend error: ${err.message}. Check that FastAPI is running on port 8000.`;
+          pipelineStatusText.textContent = `Backend error: ${err.message}. Check server logs or retry after cold start.`;
         } finally {
           runPipelineBtn.disabled = false;
           runPipelineLabel.textContent = 'Run Detection Tool';
@@ -687,4 +687,5 @@
       updateClassButtonsUI();
     })();
   </script>
-</body></html>
+</body>
+</html>
